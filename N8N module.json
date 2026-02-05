@@ -1,0 +1,666 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 5
+            }
+          ]
+        }
+      },
+      "id": "ac4fb820-c34f-47a4-9167-bdfd46893466",
+      "name": "Daily 5:00 AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1312,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "alpha",
+              "value": 0.5,
+              "type": "number"
+            },
+            {
+              "id": "id-2",
+              "name": "beta",
+              "value": 0.5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e0fabc27-ae38-421c-bd85-cde9990de2a8",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1088,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 15
+            }
+          ]
+        }
+      },
+      "id": "2623915a-452d-4b84-a506-4e8659a29cb0",
+      "name": "Daily 3:00 PM Trigger3",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1312,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 13
+            }
+          ]
+        }
+      },
+      "id": "a50d3b95-a5a0-4107-8763-69fef4b77317",
+      "name": "Daily 1:00 PM Trigger2",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1312,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "collection": "users",
+        "options": {},
+        "query": "{\"role\": \"driver\"}"
+      },
+      "id": "3392a63c-71e4-46f3-ac68-12582d35c5e6",
+      "name": "Fetch Drivers from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        -864,
+        96
+      ],
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "auditlogs",
+        "options": {}
+      },
+      "id": "4615a141-a95b-4a27-9da0-c05b2161628d",
+      "name": "Fetch Driver History from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        -864,
+        288
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "d9c6eb06-f973-4ca8-99cb-cab5592f754c",
+      "name": "Merge Driver and History Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -640,
+        192
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "collection": "items",
+        "options": {}
+      },
+      "id": "3d5696a5-cd12-4c27-b272-8ab1f656587e",
+      "name": "Fetch Product Details from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        -96
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "lots",
+        "options": {}
+      },
+      "id": "d13735f5-a829-490b-86c6-2ed9ad41f86c",
+      "name": "Fetch Lots from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        96
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "items",
+        "options": {}
+      },
+      "id": "06f7eea3-f7b6-4407-9172-74df3c467b9e",
+      "name": "Fetch Items from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        288
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "collection": "zones",
+        "options": {}
+      },
+      "id": "568dc5e4-b637-43d5-a4bf-a89ab98b0043",
+      "name": "Fetch Zones from MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        480
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "productData",
+        "options": {}
+      },
+      "id": "b266d72c-8b82-4026-b327-d8ecbb3d7029",
+      "name": "Aggregate Product Data",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        672,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "driver_id",
+              "value": "={{ $('Assign Delivery Based on Fairness Score').item.json.driver_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "product_id",
+              "value": "={{ $('Assign Delivery Based on Fairness Score').item.json.product_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "lot_id",
+              "value": "={{ $('Assign Delivery Based on Fairness Score').item.json.lot_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "items",
+              "value": "={{ JSON.stringify($('Assign Delivery Based on Fairness Score').item.json.items) }}",
+              "type": "array"
+            },
+            {
+              "id": "id-5",
+              "name": "zone_id",
+              "value": "={{ $('Assign Delivery Based on Fairness Score').item.json.zone_id }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "fairness_score",
+              "value": "={{ $('Assign Delivery Based on Fairness Score').item.json.fairness_score }}",
+              "type": "number"
+            },
+            {
+              "id": "id-7",
+              "name": "assignment_timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3a551b58-9dfe-4041-aca2-4f5d492f5dd3",
+      "name": "Prepare Delivery Assignment for Database",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1104,
+        288
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "collection": "delivery_assignments",
+        "options": {}
+      },
+      "id": "cd3b15b7-65cb-46c7-9356-b084cdb16939",
+      "name": "Store Delivery Assignment in MongoDB",
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        704
+      ],
+      "credentials": {
+        "mongoDb": {
+          "id": "nfar2ml1c09Ifyjk",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "",
+        "options": {}
+      },
+      "id": "cbb54d7f-59b5-4715-aa05-2d541e5ae0f5",
+      "name": "Aggregate Driver Data",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        192
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get configuration parameters from Workflow Configuration node\nconst config = $('Workflow Configuration').first().json;\nconst alpha = config.alpha || 0.5;\nconst beta = config.beta || 0.5;\n\n// Get aggregated driver data from previous node\nconst driverData = $input.all();\n\n// Calculate fairness score for each driver\nconst driversWithScores = driverData.map(driver => {\n  const driverInfo = driver.json;\n  \n  // Extract driver metrics (adjust based on your actual data structure)\n  const totalDeliveries = driverInfo.totalDeliveries || 0;\n  const totalRevenue = driverInfo.totalRevenue || 0;\n  const averageRating = driverInfo.averageRating || 0;\n  const completionRate = driverInfo.completionRate || 1;\n  \n  // Calculate fairness score using weighted formula\n  // Lower score = higher priority (less deliveries/revenue = more fair to assign)\n  const deliveryScore = totalDeliveries * alpha;\n  const revenueScore = totalRevenue * beta;\n  \n  // Combine scores (you can adjust this formula based on your needs)\n  const fairnessScore = deliveryScore + revenueScore;\n  \n  // Return driver with calculated fairness score\n  return {\n    json: {\n      ...driverInfo,\n      fairnessScore: fairnessScore,\n      calculatedAt: new Date().toISOString(),\n      alpha: alpha,\n      beta: beta\n    }\n  };\n});\n\n// Sort by fairness score (ascending - lowest score gets priority)\ndriversWithScores.sort((a, b) => a.json.fairnessScore - b.json.fairnessScore);\n\nreturn driversWithScores;"
+      },
+      "id": "560f08dc-cd72-4ffd-a881-2a5962c79265",
+      "name": "Calculate Fairness Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        192
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get driver fairness scores from Calculate Fairness Score node\nconst driverData = $input.first().json;\n\n// Check if the Aggregate Product Data node has executed properly\nlet productData;\ntry {\n  productData = $('Aggregate Product Data').all();\n} catch (error) {\n  throw new Error(\"Error fetching data from Aggregate Product Data node: \" + error.message);\n}\n\nconst drivers = driverData.drivers || [];\n\n// Sort drivers by fairness score (ascending - lower score means they should get priority)\ndrivers.sort((a, b) => a.fairnessScore - b.fairnessScore);\n\n// Initialize assignments array\nconst assignments = [];\n\n// Track deliveries assigned to each driver for this run\nconst driverAssignments = {};\ndrivers.forEach(driver => {\n  driverAssignments[driver.driverId] = 0;\n});\n\n// Assign each product/delivery to the driver with the lowest fairness score\nfor (const product of productData) {\n  // Find driver with lowest current fairness score + assignments\n  let selectedDriver = null;\n  let lowestScore = Infinity;\n  \n  for (const driver of drivers) {\n    const adjustedScore = driver.fairnessScore + driverAssignments[driver.driverId];\n    if (adjustedScore < lowestScore) {\n      lowestScore = adjustedScore;\n      selectedDriver = driver;\n    }\n  }\n  \n  if (selectedDriver) {\n    // Increment assignment count for this driver\n    driverAssignments[selectedDriver.driverId]++;\n    \n    // Create assignment record\n    assignments.push({\n      driverId: selectedDriver.driverId,\n      driverName: selectedDriver.driverName || selectedDriver.name,\n      fairnessScore: selectedDriver.fairnessScore,\n      productId: product.json.productId || product.json._id,\n      productDetails: product.json.productDetails || product.json,\n      lotId: product.json.lotId,\n      lotInfo: product.json.lotInfo,\n      items: product.json.items || [],\n      zoneId: product.json.zoneId,\n      zoneInfo: product.json.zoneInfo,\n      assignedAt: new Date().toISOString(),\n      deliveryStatus: 'assigned'\n    });\n  }\n}\n\n// Return all assignments\nreturn assignments.map(assignment => ({ json: assignment }));"
+      },
+      "id": "5afda3d1-477b-4f91-8173-8dbf60b4fdde",
+      "name": "Assign Delivery Based on Fairness Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        288
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "554a9c7c-1cda-402b-a714-d512dfffb56c",
+      "name": "Merge Product Data",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        256,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "c40f1b47-827a-4dd6-9fdf-b6e5cb94c731",
+      "name": "Merge Product Data1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        288,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "1f0b50a6-bfb4-4c30-aedb-6e3955b73d3d",
+      "name": "Merge Product Data2",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        224
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily 5:00 AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Drivers from MongoDB",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Driver History from MongoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 3:00 PM Trigger3": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily 1:00 PM Trigger2": {
+      "main": [
+        [
+          {
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Drivers from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Driver and History Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Driver History from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Driver and History Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Driver and History Data": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Driver Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Product Details from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Lots from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Aggregate Product Data": {
+      "main": [
+        [
+          {
+            "node": "Assign Delivery Based on Fairness Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Delivery Assignment for Database": {
+      "main": [
+        [
+          {
+            "node": "Store Delivery Assignment in MongoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Driver Data": {
+      "main": [
+        [
+          {
+            "node": "Calculate Fairness Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Fairness Score": {
+      "main": [
+        [
+          {
+            "node": "Fetch Product Details from MongoDB",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Lots from MongoDB",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Items from MongoDB",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Zones from MongoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Delivery Based on Fairness Score": {
+      "main": [
+        [
+          {
+            "node": "Prepare Delivery Assignment for Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Product Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Items from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Zones from MongoDB": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Product Data1": {
+      "main": [
+        [
+          {
+            "node": "Merge Product Data2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Product Data2": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Product Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "6bb183a2-d414-4253-8cb3-f7a747f093f8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2dcbe49af5c0600c208780e4072305127969b2842034de2da35610ef36eb157b"
+  },
+  "id": "7F5O8yvkqOVYTJY7Myol-",
+  "tags": []
+}
